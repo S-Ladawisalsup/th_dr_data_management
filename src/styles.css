@@ -214,4 +214,17 @@ a { color: var(--teal); text-decoration: none; }
 .box-fill > .box-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .table-scroll { flex: 1; min-height: 0; overflow-y: auto; border: 1px solid #f4f4f4; }
 .doctor-table thead th { background: #fff; }
-.his-check.Mui-disabled.Mui-checked { color: var(--teal); opacity: .75; }
+
+.count-label {
+  display: inline-block; margin-left: 10px; padding: 1px 10px; border-radius: 10px; vertical-align: middle;
+  background: var(--teal); color: #fff; font-size: 12px; font-weight: 400;
+}
+.count-sub { margin-left: 8px; font-size: 12px; color: #888; vertical-align: middle; }
+
+/* badge สถานะ HIS: แถบสีด้านซ้าย + ไอคอน */
+.his-badge { min-width: 112px; justify-content: flex-start; border-left: 4px solid; border-radius: 3px !important; font-size: 12px !important; }
+.his-badge .MuiChip-icon { font-size: 16px; }
+.his-badge.done { background: #e8f5e9; color: #1b5e20; border-color: #00a65a; }
+.his-badge.done .MuiChip-icon { color: #00a65a; }
+.his-badge.pending { background: #fff4e5; color: #8a5300; border-color: #f39c12; }
+.his-badge.pending .MuiChip-icon { color: #f39c12; }

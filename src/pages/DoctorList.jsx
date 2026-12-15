@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Checkbox, Chip, FormControlLabel, Switch, Table, TableBody, TableCell, TableContainer,
-  TableHead, TableRow, Tooltip,
+  Chip, FormControlLabel, Switch, Table, TableBody, TableCell, TableContainer,
+  TableHead, TableRow,
 } from '@mui/material';
 import ListAltIcon from '@mui/icons-material/ListAlt';
+import CheckCircleIcon from '@mui/icons-material/CheckCircle';
+import ScheduleIcon from '@mui/icons-material/Schedule';
 import ContentHeader from '../components/ContentHeader';
 import Box from '../components/Box';
 import { isExpired, registeredDoctors } from '../mockDoctors';
@@ -28,7 +30,15 @@ export default function DoctorList() {
       <section className="content">
         <Box
           icon={<ListAltIcon fontSize="small" />}
-          title="รายชื่อแพทย์"
+          title={
+            <>
+              รายชื่อแพทย์
+              <span className="count-label">ทั้งหมด {registeredDoctors.length} คน</span>
+              {!showExpired && expiredCount > 0 && (
+                <span className="count-sub">แสดง {rows.length} คน (ซ่อนที่ออกจากงาน {expiredCount} คน)</span>
+              )}
+            </>
+          }
           className="box-fill"
           collapsible={false}
           tools={
@@ -47,7 +57,7 @@ export default function DoctorList() {
                   <TableCell width={120}>รหัสแพทย์</TableCell>
                   <TableCell>ชื่อ</TableCell>
                   <TableCell>แผนก</TableCell>
-                  <TableCell align="center" width={150}>บันทึกเข้า HIS แล้ว</TableCell>
+                  <TableCell align="center" width={150}>สถานะ HIS</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
@@ -63,11 +73,12 @@ export default function DoctorList() {
                       <TableCell>{d.department}</TableCell>
                       <TableCell align="center">
                         {/* แสดงสถานะอย่างเดียว แก้ไขไม่ได้ */}
-                        <Tooltip title={d.his ? 'บันทึกเข้า HIS แล้ว' : 'ยังไม่ได้บันทึกเข้า HIS'}>
-                          <span>
-                            <Checkbox size="small" checked={!!d.his} disabled className="his-check" />
-                          </span>
-                        </Tooltip>
+                        <Chip
+                          size="small"
+                          className={`his-badge ${d.his ? 'done' : 'pending'}`}
+                          icon={d.his ? <CheckCircleIcon /> : <ScheduleIcon />}
+                          label={d.his ? 'บันทึกแล้ว' : 'ยังไม่บันทึก'}
+                        />
                       </TableCell>
                     </TableRow>
                   );
