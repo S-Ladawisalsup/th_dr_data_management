@@ -157,3 +157,34 @@ a { color: var(--teal); text-decoration: none; }
   .repeat-row { padding: 10px 6px; gap: 6px; }
   .setting-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Collapsible box ---------- */
+.box { scroll-margin-top: 62px; }
+.box-header-main { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+.box-header-main.clickable { cursor: pointer; user-select: none; }
+.box-tools { display: flex; align-items: center; gap: 6px; }
+.box-collapse-btn { transition: transform .2s; transform: rotate(-90deg); }
+.box-collapse-btn.open { transform: rotate(0deg); }
+.collapsed-box .box-header { border-bottom: 0; }
+.collapse-all { display: flex; justify-content: flex-end; gap: 4px; margin: -6px 0 8px; }
+
+/* ---------- Zone side nav ---------- */
+.register-page { padding-left: 44px; }
+.zone-nav {
+  position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 1000;
+  display: flex; flex-direction: column; gap: 8px; padding: 8px 5px;
+  background: #fff; border-radius: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.15);
+}
+.zone-nav-btn {
+  width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--teal); cursor: pointer;
+  background: #fff; color: var(--teal); font-family: inherit; font-size: 13px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center; transition: all .15s;
+}
+.zone-nav-btn:hover { background: var(--teal-light); }
+.zone-nav-btn.active { background: var(--teal); color: #fff; }
+
+@media (max-width: 767px) {
+  .register-page { padding-left: 30px; }
+  .zone-nav { left: 4px; padding: 6px 3px; gap: 6px; }
+  .zone-nav-btn { width: 24px; height: 24px; font-size: 12px; }
+}

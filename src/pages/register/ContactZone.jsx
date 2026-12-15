@@ -29,11 +29,11 @@ function AddressFields({ disabled }) {
 }
 
 // Zone 2: ที่อยู่ / เบอร์โทร ที่ทำงานและบ้าน
-export default function ContactZone() {
+export default function ContactZone(props) {
   const [sameAsWork, setSameAsWork] = useState(false);
 
   return (
-    <Box number="2" icon={<ContactPhoneIcon fontSize="small" />} title="ที่อยู่และการติดต่อ">
+    <Box {...props} number="2" icon={<ContactPhoneIcon fontSize="small" />} title="ที่อยู่และการติดต่อ">
       <Grid container spacing={3}>
         <Grid size={{ xs: 12, lg: 6 }}>
           <h4 className="section-label first">ที่ทำงาน</h4>

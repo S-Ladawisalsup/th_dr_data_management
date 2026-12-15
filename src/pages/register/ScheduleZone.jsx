@@ -9,11 +9,12 @@ import useRows from './useRows';
 import { departments, timeSlots, weekdays } from '../../data';
 
 // Zone 4: วัน-เวลาออกตรวจ + หมายเหตุ
-export default function ScheduleZone() {
+export default function ScheduleZone(props) {
   const { rows, add, remove } = useRows(1);
 
   return (
     <Box
+      {...props}
       number="4"
       icon={<EventNoteIcon fontSize="small" />}
       title="วัน-เวลาออกตรวจ"

@@ -4,9 +4,9 @@ import Box from '../../components/Box';
 import { displayChannels } from '../../data';
 
 // Zone 5: ตั้งค่าการแสดงผลของแพทย์ในระบบต่างๆ
-export default function SettingZone() {
+export default function SettingZone(props) {
   return (
-    <Box number="5" icon={<TuneIcon fontSize="small" />} title="ตั้งค่าการแสดงผล">
+    <Box {...props} number="5" icon={<TuneIcon fontSize="small" />} title="ตั้งค่าการแสดงผล">
       <div className="setting-grid">
         {displayChannels.map((c) => (
           <div className="setting-item" key={c.key}>

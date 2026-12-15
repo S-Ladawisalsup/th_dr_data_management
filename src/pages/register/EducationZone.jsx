@@ -9,11 +9,12 @@ import useRows from './useRows';
 import { degreeLevels } from '../../data';
 
 // Zone 3: ประวัติการศึกษา
-export default function EducationZone() {
+export default function EducationZone(props) {
   const { rows, add, remove } = useRows(1);
 
   return (
     <Box
+      {...props}
       number="3"
       icon={<SchoolIcon fontSize="small" />}
       title="ประวัติการศึกษา"

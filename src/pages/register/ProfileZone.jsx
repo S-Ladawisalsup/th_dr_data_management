@@ -3,12 +3,13 @@ import Grid from '@mui/material/Grid2';
 import BadgeIcon from '@mui/icons-material/Badge';
 import Box from '../../components/Box';
 import SelectField from '../../components/SelectField';
+import DateField from '../../components/DateField';
 import { banks, departments, doctorTypes, genders, specialties, titles } from '../../data';
 
 // Zone 1: ประวัติ + ข้อมูลวิชาชีพ + บัญชีรับเงิน + ค่าตรวจ
-export default function ProfileZone() {
+export default function ProfileZone(props) {
   return (
-    <Box number="1" icon={<BadgeIcon fontSize="small" />} title="ประวัติและข้อมูลวิชาชีพ">
+    <Box {...props} number="1" icon={<BadgeIcon fontSize="small" />} title="ประวัติและข้อมูลวิชาชีพ">
       <h4 className="section-label">ข้อมูลส่วนตัว</h4>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, sm: 4, md: 2 }}>
@@ -33,7 +34,7 @@ export default function ProfileZone() {
           <TextField required label="เลขบัตรประชาชน" placeholder="x-xxxx-xxxxx-xx-x" slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 17 } }} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <TextField type="date" label="วันเกิด" slotProps={{ inputLabel: { shrink: true } }} />
+          <DateField label="วันเกิด" disableFuture />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 2 }}>
           <SelectField label="เพศ" options={genders} />
@@ -55,7 +56,7 @@ export default function ProfileZone() {
           <SelectField required label="ประเภทแพทย์" options={doctorTypes} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <TextField type="date" label="วันที่เริ่มปฏิบัติงาน" slotProps={{ inputLabel: { shrink: true } }} />
+          <DateField label="วันที่เริ่มปฏิบัติงาน" />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
           <SelectField required label="สาขาหลัก" options={specialties} />
