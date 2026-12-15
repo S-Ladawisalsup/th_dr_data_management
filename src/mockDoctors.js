@@ -13,11 +13,11 @@ const workTJ = {
 
 export const registeredDoctors = [
   {
-    code: 'D0001',
+    code: 'D0001', his: true,
     title: 'นพ.', firstTh: 'ธนกร', lastTh: 'วงศ์ใหญ่',
     titleEn: 'Dr.', firstEn: 'Thanakorn', lastEn: 'Wongyai',
     nationalId: '1-0000-00001-01-1', birthDate: '1982-04-12', gender: 'ชาย', nationality: 'ไทย',
-    license: 'ว.12345', doctorType: 'แพทย์ประจำ (Full-time)', startDate: '2015-06-01',
+    license: 'ว.12345', doctorType: 'แพทย์ประจำ (Full-time)', startDate: '2015-06-01', expireDate: null,
     specialty: 'อายุรศาสตร์', subSpecialty: 'โรคหัวใจ', department: 'ศูนย์หัวใจ', languages: 'ไทย, อังกฤษ',
     fee: 800, bank: 'ธนาคารกสิกรไทย', accountNo: '000-1-00001-1', accountName: 'นพ.ธนกร วงศ์ใหญ่',
     bankBranch: 'สาขาเมืองธาร', taxId: '1000000001011',
@@ -41,11 +41,11 @@ export const registeredDoctors = [
     display: { web: true, app: true, booking: true, telemed: true, price: true, kiosk: true },
   },
   {
-    code: 'D0002',
+    code: 'D0002', his: true,
     title: 'พญ.', firstTh: 'ปิยะนุช', lastTh: 'แสงทอง',
     titleEn: 'Dr.', firstEn: 'Piyanuch', lastEn: 'Saengthong',
     nationalId: '1-0000-00002-02-2', birthDate: '1987-09-03', gender: 'หญิง', nationality: 'ไทย',
-    license: 'ว.23456', doctorType: 'แพทย์ประจำ (Full-time)', startDate: '2018-01-15',
+    license: 'ว.23456', doctorType: 'แพทย์ประจำ (Full-time)', startDate: '2018-01-15', expireDate: null,
     specialty: 'กุมารเวชศาสตร์', subSpecialty: 'ภูมิแพ้เด็ก', department: 'OPD กุมารเวช', languages: 'ไทย, อังกฤษ',
     fee: 600, bank: 'ธนาคารไทยพาณิชย์', accountNo: '000-2-00002-2', accountName: 'พญ.ปิยะนุช แสงทอง',
     bankBranch: 'สาขาบางธาร', taxId: '1000000002022',
@@ -66,11 +66,11 @@ export const registeredDoctors = [
     display: { web: true, app: true, booking: true, telemed: false, price: true, kiosk: true },
   },
   {
-    code: 'D0003',
+    code: 'D0003', his: true,
     title: 'ผศ.นพ.', firstTh: 'กิตติพงษ์', lastTh: 'ศรีสุข',
     titleEn: 'Asst. Prof. Dr.', firstEn: 'Kittipong', lastEn: 'Srisuk',
     nationalId: '1-0000-00003-03-3', birthDate: '1978-12-20', gender: 'ชาย', nationality: 'ไทย',
-    license: 'ว.34567', doctorType: 'แพทย์ที่ปรึกษา', startDate: '2012-03-01',
+    license: 'ว.34567', doctorType: 'แพทย์ที่ปรึกษา', startDate: '2012-03-01', expireDate: '2025-12-31',
     specialty: 'ศัลยศาสตร์', subSpecialty: 'ผ่าตัดส่องกล้อง', department: 'OPD ศัลยกรรม', languages: 'ไทย, อังกฤษ, จีน',
     fee: 1000, bank: 'ธนาคารกรุงเทพ', accountNo: '000-3-00003-3', accountName: 'นพ.กิตติพงษ์ ศรีสุข',
     bankBranch: 'สาขาเมืองธาร', taxId: '1000000003033',
@@ -95,11 +95,11 @@ export const registeredDoctors = [
     display: { web: true, app: false, booking: false, telemed: false, price: false, kiosk: true },
   },
   {
-    code: 'D0004',
+    code: 'D0004', his: false,
     title: 'พญ.', firstTh: 'วรรณภา', lastTh: 'มีชัย',
     titleEn: 'Dr.', firstEn: 'Wannapa', lastEn: 'Meechai',
     nationalId: '1-0000-00004-04-4', birthDate: '1985-02-14', gender: 'หญิง', nationality: 'ไทย',
-    license: 'ว.45678', doctorType: 'แพทย์ Part-time', startDate: '2020-07-01',
+    license: 'ว.45678', doctorType: 'แพทย์ Part-time', startDate: '2020-07-01', expireDate: '2027-06-30',
     specialty: 'สูติศาสตร์-นรีเวชวิทยา', subSpecialty: 'เวชศาสตร์มารดาและทารกในครรภ์', department: 'OPD สูติ-นรีเวช', languages: 'ไทย',
     fee: 700, bank: 'ธนาคารกรุงไทย', accountNo: '000-4-00004-4', accountName: 'พญ.วรรณภา มีชัย',
     bankBranch: 'สาขาท่าทราย', taxId: '',
@@ -121,11 +121,11 @@ export const registeredDoctors = [
     display: { web: true, app: true, booking: true, telemed: false, price: false, kiosk: true },
   },
   {
-    code: 'D0005',
+    code: 'D0005', his: true,
     title: 'นพ.', firstTh: 'อนุชา', lastTh: 'บุญมา',
     titleEn: 'Dr.', firstEn: 'Anucha', lastEn: 'Boonma',
     nationalId: '1-0000-00005-05-5', birthDate: '1990-07-30', gender: 'ชาย', nationality: 'ไทย',
-    license: 'ว.56789', doctorType: 'แพทย์เวร', startDate: '2022-10-01',
+    license: 'ว.56789', doctorType: 'แพทย์เวร', startDate: '2022-10-01', expireDate: '2026-06-30',
     specialty: 'เวชศาสตร์ฉุกเฉิน', subSpecialty: '', department: 'ห้องฉุกเฉิน (ER)', languages: 'ไทย, อังกฤษ',
     fee: 500, bank: 'ธนาคารออมสิน', accountNo: '000-5-00005-5', accountName: 'นพ.อนุชา บุญมา',
     bankBranch: 'สาขาเมืองธาร', taxId: '',
@@ -146,11 +146,11 @@ export const registeredDoctors = [
     display: { web: false, app: false, booking: false, telemed: false, price: false, kiosk: false },
   },
   {
-    code: 'D0006',
+    code: 'D0006', his: false,
     title: 'พญ.', firstTh: 'ศิริพร', lastTh: 'ทองดี',
     titleEn: 'Dr.', firstEn: 'Siriporn', lastEn: 'Thongdee',
     nationalId: '1-0000-00006-06-6', birthDate: '1983-11-05', gender: 'หญิง', nationality: 'ไทย',
-    license: 'ว.67890', doctorType: 'แพทย์ประจำ (Full-time)', startDate: '2016-05-16',
+    license: 'ว.67890', doctorType: 'แพทย์ประจำ (Full-time)', startDate: '2016-05-16', expireDate: null,
     specialty: 'จักษุวิทยา', subSpecialty: 'จอประสาทตา', department: 'OPD ตา', languages: 'ไทย, อังกฤษ',
     fee: 900, bank: 'ธนาคารกรุงศรีอยุธยา', accountNo: '000-6-00006-6', accountName: 'พญ.ศิริพร ทองดี',
     bankBranch: 'สาขาบางธาร', taxId: '1000000006066',
@@ -174,6 +174,9 @@ export const registeredDoctors = [
     display: { web: true, app: true, booking: true, telemed: false, price: true, kiosk: true },
   },
 ];
+
+// ออกจากงานแล้ว = มีวันที่ออกจากงาน และเลยวันนี้ไปแล้ว
+export const isExpired = (d, today = new Date()) => !!d.expireDate && new Date(d.expireDate) < today;
 
 export const MIN_SEARCH = 3;
 

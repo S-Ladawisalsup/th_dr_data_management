@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import dayjs from 'dayjs';
 import { Alert, Button, InputAdornment, TextField } from '@mui/material';
 import EditNoteIcon from '@mui/icons-material/EditNote';
@@ -14,6 +15,8 @@ import { banks, departments, doctorTypes, genders, specialties, titles } from '.
 export default function ProfileZone({ doctor, onSearch, onNew, ...props }) {
   const d = doctor ?? {};
   const date = (v) => (v ? dayjs(v) : null);
+  const [startDate, setStartDate] = useState(() => date(d.startDate));
+  const [expireDate, setExpireDate] = useState(() => date(d.expireDate));
   return (
     <Box {...props} number="1" icon={<BadgeIcon fontSize="small" />} title="ประวัติและข้อมูลวิชาชีพ">
       {doctor && (
@@ -69,14 +72,26 @@ export default function ProfileZone({ doctor, onSearch, onNew, ...props }) {
 
       <h4 className="section-label">ข้อมูลวิชาชีพ</h4>
       <Grid container spacing={2}>
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <TextField required label="เลขใบประกอบวิชาชีพ (ว.)" defaultValue={d.license ?? ''} placeholder="ว.12345" />
         </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <SelectField required label="ประเภทแพทย์" options={doctorTypes} defaultValue={d.doctorType ?? ''} />
         </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <DateField label="วันที่เริ่มปฏิบัติงาน" defaultValue={date(d.startDate)} />
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          <DateField required label="วันเริ่มงาน (Start date)" value={startDate} onChange={setStartDate} />
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+          <DateField
+            label="วันที่ออกจากงาน (Expire date)"
+            value={expireDate}
+            onChange={setExpireDate}
+            minDate={startDate ?? undefined}
+            slotProps={{
+              textField: { fullWidth: true, size: 'small', helperText: 'เว้นว่างได้ ถ้ายังปฏิบัติงานอยู่' },
+              actionBar: { actions: ['clear', 'cancel', 'accept'] },
+            }}
+          />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
           <SelectField required label="สาขาหลัก" options={specialties} defaultValue={d.specialty ?? ''} />

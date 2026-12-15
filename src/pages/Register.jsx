@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Button } from '@mui/material';
 import SaveIcon from '@mui/icons-material/Save';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
@@ -7,7 +8,7 @@ import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore';
 import ContentHeader from '../components/ContentHeader';
 import ZoneNav from '../components/ZoneNav';
 import SelectDoctorDialog from '../components/SelectDoctorDialog';
-import { searchDoctors } from '../mockDoctors';
+import { registeredDoctors, searchDoctors } from '../mockDoctors';
 import ProfileZone from './register/ProfileZone';
 import ContactZone from './register/ContactZone';
 import EducationZone from './register/EducationZone';
@@ -34,6 +35,15 @@ export default function Register() {
     setFormKey((k) => k + 1);
     setOpen(allOpen(true));
   };
+
+  // เปิดมาจากหน้า Doctor List (ดับเบิลคลิกแถว) → เติมข้อมูลแพทย์คนนั้นพร้อมแก้ไข
+  const location = useLocation();
+  useEffect(() => {
+    const code = location.state?.code;
+    const d = code && registeredDoctors.find((x) => x.code === code);
+    load(d || null);
+    window.scrollTo(0, 0);
+  }, [location.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ล้างข้อมูล: กลับเป็นฟอร์มลงทะเบียนใหม่ที่ว่างเปล่า (ยกเลิกแพทย์ที่ดึงมาแก้ไขด้วย)
   const clear = () => {

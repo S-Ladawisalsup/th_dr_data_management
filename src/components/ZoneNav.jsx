@@ -10,17 +10,14 @@ export default function ZoneNav({ zones, onSelect }) {
 
   useEffect(() => {
     // zone ที่ active = zone สุดท้ายที่ขอบบนเลื่อนผ่านใต้ header (sticky 50px) ไปแล้ว
-    // ถ้า scroll จนสุดหน้า ให้ active zone สุดท้าย (เผื่อ zone ท้ายๆ สั้นจนขึ้นไปไม่ถึงด้านบน)
     const OFFSET = 50 + 20;
     let frame = 0;
     const update = () => {
       frame = 0;
       const els = zones.map((z) => document.getElementById(z.id)).filter(Boolean);
       if (!els.length) return;
-      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       let current = els[0].id;
-      if (atBottom) current = els[els.length - 1].id;
-      else for (const el of els) if (el.getBoundingClientRect().top <= OFFSET) current = el.id;
+      for (const el of els) if (el.getBoundingClientRect().top <= OFFSET) current = el.id;
       setActive(current);
     };
     const onScroll = () => {
