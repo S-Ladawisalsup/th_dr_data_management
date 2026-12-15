@@ -14,7 +14,7 @@ const menus = [
   { to: '/doctors', label: 'Doctor List', icon: <ListAltIcon fontSize="small" /> },
 ];
 
-export default function Header({ onLogout }) {
+export default function Header() {
   const [userOpen, setUserOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
   const userRef = useRef(null);
@@ -80,15 +80,11 @@ export default function Header({ onLogout }) {
                 </div>
               </div>
               <div className="user-footer">
-                <Button variant="outlined" size="small" onClick={() => setUserOpen(false)}>
-                  Profile
-                </Button>
                 <Button
                   variant="contained"
                   color="error"
                   size="small"
                   startIcon={<LogoutIcon fontSize="small" />}
-                  onClick={onLogout}
                 >
                   Logout
                 </Button>

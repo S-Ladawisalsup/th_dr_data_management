@@ -1,18 +1,12 @@
-import { useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Header from './components/Header';
 import Register from './pages/Register';
 import DoctorList from './pages/DoctorList';
-import LoggedOut from './pages/LoggedOut';
 
 export default function App() {
-  const [loggedIn, setLoggedIn] = useState(true);
-
-  if (!loggedIn) return <LoggedOut onLogin={() => setLoggedIn(true)} />;
-
   return (
     <div className="wrapper">
-      <Header onLogout={() => setLoggedIn(false)} />
+      <Header />
       <main className="content-wrapper">
         <div className="container">
           <Routes>
