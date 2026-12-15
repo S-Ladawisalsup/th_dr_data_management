@@ -206,3 +206,12 @@ a { color: var(--teal); text-decoration: none; }
 .table-toggle .MuiFormControlLabel-label { font-size: 13px; }
 .doctor-table tbody tr { cursor: pointer; user-select: none; }
 .doctor-table .row-expired td { color: #999; }
+
+/* หน้าแบบเต็มจอ: box ยืดเต็มความสูงที่เหลือ และ scroll ภายใน box */
+.page-fill { display: flex; flex-direction: column; height: calc(100vh - 50px); height: calc(100dvh - 50px); }
+.page-fill .content { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.box.box-fill { flex: 1; min-height: 320px; margin-bottom: 0; display: flex; flex-direction: column; }
+.box-fill > .box-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.table-scroll { flex: 1; min-height: 0; overflow-y: auto; border: 1px solid #f4f4f4; }
+.doctor-table thead th { background: #fff; }
+.his-check.Mui-disabled.Mui-checked { color: var(--teal); opacity: .75; }

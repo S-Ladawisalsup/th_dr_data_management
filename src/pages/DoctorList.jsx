@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Checkbox, Chip, FormControlLabel, Switch, Table, TableBody, TableCell, TableContainer,
-  TableHead, TablePagination, TableRow, Tooltip,
+  TableHead, TableRow, Tooltip,
 } from '@mui/material';
 import ListAltIcon from '@mui/icons-material/ListAlt';
 import ContentHeader from '../components/ContentHeader';
@@ -12,10 +12,6 @@ import { isExpired, registeredDoctors } from '../mockDoctors';
 export default function DoctorList() {
   const navigate = useNavigate();
   const [showExpired, setShowExpired] = useState(false);
-  // mockup: สถานะ HIS เก็บไว้ในหน้านี้เท่านั้น (ยังไม่บันทึกจริง)
-  const [his, setHis] = useState(() => Object.fromEntries(registeredDoctors.map((d) => [d.code, d.his])));
-  const [page, setPage] = useState(0);
-  const [rowsPerPage, setRowsPerPage] = useState(10);
 
   const rows = useMemo(
     () => registeredDoctors.filter((d) => showExpired || !isExpired(d)),
@@ -27,24 +23,25 @@ export default function DoctorList() {
   const openEdit = (d) => navigate('/register', { state: { code: d.code } });
 
   return (
-    <>
+    <div className="page-fill">
       <ContentHeader title="Doctor List" subtitle="รายชื่อแพทย์" />
       <section className="content">
         <Box
           icon={<ListAltIcon fontSize="small" />}
           title="รายชื่อแพทย์"
+          className="box-fill"
           collapsible={false}
           tools={
             <FormControlLabel
               className="table-toggle"
-              control={<Switch size="small" checked={showExpired} onChange={(e) => { setShowExpired(e.target.checked); setPage(0); }} />}
+              control={<Switch size="small" checked={showExpired} onChange={(e) => setShowExpired(e.target.checked)} />}
               label={`แสดงแพทย์ที่ออกจากงานแล้ว (${expiredCount})`}
             />
           }
         >
           <p className="table-hint">ดับเบิลคลิกที่แถวเพื่อเปิดข้อมูลแพทย์ในหน้า Register สำหรับแก้ไข</p>
-          <TableContainer>
-            <Table size="small" className="table-striped doctor-table">
+          <TableContainer className="table-scroll">
+            <Table size="small" stickyHeader className="table-striped doctor-table">
               <TableHead>
                 <TableRow>
                   <TableCell width={120}>รหัสแพทย์</TableCell>
@@ -54,7 +51,7 @@ export default function DoctorList() {
                 </TableRow>
               </TableHead>
               <TableBody>
-                {rows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage).map((d) => {
+                {rows.map((d) => {
                   const expired = isExpired(d);
                   return (
                     <TableRow key={d.code} hover className={expired ? 'row-expired' : ''} onDoubleClick={() => openEdit(d)}>
@@ -64,13 +61,12 @@ export default function DoctorList() {
                         {expired && <Chip size="small" label="ออกจากงานแล้ว" sx={{ ml: 1, height: 20, fontSize: 11 }} />}
                       </TableCell>
                       <TableCell>{d.department}</TableCell>
-                      <TableCell align="center" onDoubleClick={(e) => e.stopPropagation()}>
-                        <Tooltip title={his[d.code] ? 'บันทึกเข้า HIS แล้ว' : 'ยังไม่ได้บันทึกเข้า HIS'}>
-                          <Checkbox
-                            size="small"
-                            checked={!!his[d.code]}
-                            onChange={(e) => setHis((h) => ({ ...h, [d.code]: e.target.checked }))}
-                          />
+                      <TableCell align="center">
+                        {/* แสดงสถานะอย่างเดียว แก้ไขไม่ได้ */}
+                        <Tooltip title={d.his ? 'บันทึกเข้า HIS แล้ว' : 'ยังไม่ได้บันทึกเข้า HIS'}>
+                          <span>
+                            <Checkbox size="small" checked={!!d.his} disabled className="his-check" />
+                          </span>
                         </Tooltip>
                       </TableCell>
                     </TableRow>
@@ -82,19 +78,8 @@ export default function DoctorList() {
               </TableBody>
             </Table>
           </TableContainer>
-          <TablePagination
-            component="div"
-            count={rows.length}
-            page={page}
-            onPageChange={(_, p) => setPage(p)}
-            rowsPerPage={rowsPerPage}
-            onRowsPerPageChange={(e) => { setRowsPerPage(+e.target.value); setPage(0); }}
-            rowsPerPageOptions={[10, 25, 50]}
-            labelRowsPerPage="แสดง"
-            labelDisplayedRows={({ from, to, count }) => `${from}-${to} จาก ${count}`}
-          />
         </Box>
       </section>
-    </>
+    </div>
   );
 }
