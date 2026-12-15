@@ -188,3 +188,11 @@ a { color: var(--teal); text-decoration: none; }
   .zone-nav { left: 4px; padding: 6px 3px; gap: 6px; }
   .zone-nav-btn { width: 24px; height: 24px; font-size: 12px; }
 }
+
+/* ---------- Doctor search ---------- */
+.search-option { display: flex; align-items: center; gap: 10px; }
+.search-option small { color: #888; }
+.search-code {
+  flex: none; padding: 2px 8px; border-radius: 3px; font-size: 12px; font-weight: 500;
+  background: var(--teal-light); color: var(--teal-dark);
+}

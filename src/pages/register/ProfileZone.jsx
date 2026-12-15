@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import { InputAdornment, TextField } from '@mui/material';
 import Grid from '@mui/material/Grid2';
 import BadgeIcon from '@mui/icons-material/Badge';
@@ -7,68 +8,75 @@ import DateField from '../../components/DateField';
 import { banks, departments, doctorTypes, genders, specialties, titles } from '../../data';
 
 // Zone 1: ประวัติ + ข้อมูลวิชาชีพ + บัญชีรับเงิน + ค่าตรวจ
-export default function ProfileZone(props) {
+export default function ProfileZone({ doctor, ...props }) {
+  const d = doctor ?? {};
+  const date = (v) => (v ? dayjs(v) : null);
   return (
     <Box {...props} number="1" icon={<BadgeIcon fontSize="small" />} title="ประวัติและข้อมูลวิชาชีพ">
       <h4 className="section-label">ข้อมูลส่วนตัว</h4>
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, sm: 4, md: 2 }}>
-          <SelectField required label="คำนำหน้า" options={titles} />
+          <TextField
+            required label="รหัสแพทย์" placeholder="D0001" defaultValue={d.code ?? ''}
+            slotProps={{ input: { readOnly: !!doctor } }}
+            helperText={doctor ? 'แก้ไขรหัสไม่ได้' : undefined}
+          />
+        </Grid>
+        <Grid size={{ sm: 8, md: 10 }} sx={{ display: { xs: 'none', sm: 'block' } }} />
+        <Grid size={{ xs: 12, sm: 4, md: 2 }}>
+          <SelectField required label="คำนำหน้า" options={titles} defaultValue={d.title ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 4, md: 5 }}>
-          <TextField required label="ชื่อ (ไทย)" />
+          <TextField required label="ชื่อ (ไทย)" defaultValue={d.firstTh ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 4, md: 5 }}>
-          <TextField required label="นามสกุล (ไทย)" />
+          <TextField required label="นามสกุล (ไทย)" defaultValue={d.lastTh ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 4, md: 2 }}>
-          <TextField label="Title (EN)" placeholder="Dr." />
+          <TextField label="Title (EN)" defaultValue={d.titleEn ?? ''} placeholder="Dr." />
         </Grid>
         <Grid size={{ xs: 12, sm: 4, md: 5 }}>
-          <TextField label="First name (EN)" />
+          <TextField label="First name (EN)" defaultValue={d.firstEn ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 4, md: 5 }}>
-          <TextField label="Last name (EN)" />
+          <TextField label="Last name (EN)" defaultValue={d.lastEn ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <TextField required label="เลขบัตรประชาชน" placeholder="x-xxxx-xxxxx-xx-x" slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 17 } }} />
+          <TextField required label="เลขบัตรประชาชน" defaultValue={d.nationalId ?? ''} placeholder="x-xxxx-xxxxx-xx-x" slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 17 } }} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <DateField label="วันเกิด" disableFuture />
+          <DateField label="วันเกิด" disableFuture defaultValue={date(d.birthDate)} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 2 }}>
-          <SelectField label="เพศ" options={genders} />
+          <SelectField label="เพศ" options={genders} defaultValue={d.gender ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <TextField label="สัญชาติ" defaultValue="ไทย" />
+          <TextField label="สัญชาติ" defaultValue={d.nationality ?? 'ไทย'} />
         </Grid>
       </Grid>
 
       <h4 className="section-label">ข้อมูลวิชาชีพ</h4>
       <Grid container spacing={2}>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <TextField required label="เลขใบประกอบวิชาชีพ (ว.)" placeholder="ว.12345" />
-        </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <TextField label="รหัสแพทย์ (ภายใน รพ.)" placeholder="D0001" />
-        </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <SelectField required label="ประเภทแพทย์" options={doctorTypes} />
-        </Grid>
-        <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <DateField label="วันที่เริ่มปฏิบัติงาน" />
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <TextField required label="เลขใบประกอบวิชาชีพ (ว.)" defaultValue={d.license ?? ''} placeholder="ว.12345" />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <SelectField required label="สาขาหลัก" options={specialties} />
+          <SelectField required label="ประเภทแพทย์" options={doctorTypes} defaultValue={d.doctorType ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <TextField label="อนุสาขา / ความชำนาญเฉพาะ" placeholder="เช่น โรคหัวใจ, ผ่าตัดส่องกล้อง" />
+          <DateField label="วันที่เริ่มปฏิบัติงาน" defaultValue={date(d.startDate)} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-          <SelectField required label="แผนก / คลินิก" options={departments} />
+          <SelectField required label="สาขาหลัก" options={specialties} defaultValue={d.specialty ?? ''} />
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <TextField label="อนุสาขา / ความชำนาญเฉพาะ" defaultValue={d.subSpecialty ?? ''} placeholder="เช่น โรคหัวใจ, ผ่าตัดส่องกล้อง" />
+        </Grid>
+        <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+          <SelectField required label="แผนก / คลินิก" options={departments} defaultValue={d.department ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, md: 12 }}>
-          <TextField label="ภาษาที่สื่อสารได้" placeholder="เช่น ไทย, อังกฤษ, จีน" />
+          <TextField label="ภาษาที่สื่อสารได้" defaultValue={d.languages ?? ''} placeholder="เช่น ไทย, อังกฤษ, จีน" />
         </Grid>
       </Grid>
 
@@ -76,24 +84,24 @@ export default function ProfileZone(props) {
       <Grid container spacing={2}>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
           <TextField
-            required type="number" label="ราคาค่าตรวจเริ่มต้น"
+            required type="number" label="ราคาค่าตรวจเริ่มต้น" defaultValue={d.fee ?? ''}
             slotProps={{ input: { endAdornment: <InputAdornment position="end">บาท</InputAdornment> }, htmlInput: { min: 0, step: 50 } }}
           />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <SelectField required label="ธนาคาร" options={banks} />
+          <SelectField required label="ธนาคาร" options={banks} defaultValue={d.bank ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <TextField required label="เลขที่บัญชี" placeholder="xxx-x-xxxxx-x" slotProps={{ htmlInput: { inputMode: 'numeric' } }} />
+          <TextField required label="เลขที่บัญชี" defaultValue={d.accountNo ?? ''} placeholder="xxx-x-xxxxx-x" slotProps={{ htmlInput: { inputMode: 'numeric' } }} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <TextField required label="ชื่อบัญชี" />
+          <TextField required label="ชื่อบัญชี" defaultValue={d.accountName ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <TextField label="สาขาธนาคาร" />
+          <TextField label="สาขาธนาคาร" defaultValue={d.bankBranch ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 3 }}>
-          <TextField label="เลขประจำตัวผู้เสียภาษี" slotProps={{ htmlInput: { inputMode: 'numeric' } }} />
+          <TextField label="เลขประจำตัวผู้เสียภาษี" defaultValue={d.taxId ?? ''} slotProps={{ htmlInput: { inputMode: 'numeric' } }} />
         </Grid>
       </Grid>
     </Box>

@@ -4,7 +4,7 @@ import Box from '../../components/Box';
 import { displayChannels } from '../../data';
 
 // Zone 5: ตั้งค่าการแสดงผลของแพทย์ในระบบต่างๆ
-export default function SettingZone(props) {
+export default function SettingZone({ doctor, ...props }) {
   return (
     <Box {...props} number="5" icon={<TuneIcon fontSize="small" />} title="ตั้งค่าการแสดงผล">
       <div className="setting-grid">
@@ -16,7 +16,7 @@ export default function SettingZone(props) {
             </div>
             <FormControlLabel
               sx={{ m: 0 }}
-              control={<Switch defaultChecked={['web', 'app', 'booking'].includes(c.key)} />}
+              control={<Switch defaultChecked={doctor ? !!doctor.display?.[c.key] : ['web', 'app', 'booking'].includes(c.key)} />}
               label=""
             />
           </div>
