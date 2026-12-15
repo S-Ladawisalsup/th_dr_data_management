@@ -175,13 +175,12 @@ export const registeredDoctors = [
   },
 ];
 
-const fields = (d) => [d.code, d.firstTh, d.lastTh, d.firstEn, d.lastEn, `${d.firstTh} ${d.lastTh}`, `${d.firstEn} ${d.lastEn}`];
-
 export const MIN_SEARCH = 3;
 
-// ค้นหาจาก รหัส / ชื่อ / นามสกุล (ไทย + อังกฤษ) ต้องพิมพ์อย่างน้อย 3 ตัวอักษร
-export function searchDoctors(query) {
-  const q = query.trim().toLowerCase();
+// ค้นหาตาม field ที่กดปุ่มค้นหา: code | firstTh | lastTh | firstEn | lastEn
+// ต้องพิมพ์อย่างน้อย 3 ตัวอักษร ไม่สนตัวพิมพ์เล็ก/ใหญ่
+export function searchDoctors(field, query) {
+  const q = (query ?? '').trim().toLowerCase();
   if (q.length < MIN_SEARCH) return [];
-  return registeredDoctors.filter((d) => fields(d).some((f) => f.toLowerCase().includes(q)));
+  return registeredDoctors.filter((d) => String(d[field] ?? '').toLowerCase().includes(q));
 }

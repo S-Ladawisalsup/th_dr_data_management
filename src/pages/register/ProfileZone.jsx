@@ -1,45 +1,57 @@
 import dayjs from 'dayjs';
-import { InputAdornment, TextField } from '@mui/material';
+import { Alert, Button, InputAdornment, TextField } from '@mui/material';
+import EditNoteIcon from '@mui/icons-material/EditNote';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import Grid from '@mui/material/Grid2';
 import BadgeIcon from '@mui/icons-material/Badge';
 import Box from '../../components/Box';
 import SelectField from '../../components/SelectField';
 import DateField from '../../components/DateField';
+import SearchableField from '../../components/SearchableField';
 import { banks, departments, doctorTypes, genders, specialties, titles } from '../../data';
 
 // Zone 1: ประวัติ + ข้อมูลวิชาชีพ + บัญชีรับเงิน + ค่าตรวจ
-export default function ProfileZone({ doctor, ...props }) {
+export default function ProfileZone({ doctor, onSearch, onNew, ...props }) {
   const d = doctor ?? {};
   const date = (v) => (v ? dayjs(v) : null);
   return (
     <Box {...props} number="1" icon={<BadgeIcon fontSize="small" />} title="ประวัติและข้อมูลวิชาชีพ">
-      <h4 className="section-label">ข้อมูลส่วนตัว</h4>
+      {doctor && (
+        <Alert
+          severity="info"
+          icon={<EditNoteIcon />}
+          sx={{ mb: 2 }}
+          action={<Button color="inherit" size="small" startIcon={<PersonAddIcon />} onClick={onNew}>ลงทะเบียนใหม่</Button>}
+        >
+          กำลังแก้ไขข้อมูล <b>{doctor.code} {doctor.title}{doctor.firstTh} {doctor.lastTh}</b>
+        </Alert>
+      )}
+      <h4 className="section-label">
+        ข้อมูลส่วนตัว
+        <span className="section-hint">กดปุ่ม 🔍 ในช่อง รหัส / ชื่อ / นามสกุล เพื่อค้นหาแพทย์ที่ลงทะเบียนแล้ว (อย่างน้อย 3 ตัวอักษร)</span>
+      </h4>
       <Grid container spacing={2}>
-        <Grid size={{ xs: 12, sm: 4, md: 2 }}>
-          <TextField
-            required label="รหัสแพทย์" placeholder="D0001" defaultValue={d.code ?? ''}
-            slotProps={{ input: { readOnly: !!doctor } }}
-            helperText={doctor ? 'แก้ไขรหัสไม่ได้' : undefined}
-          />
+        <Grid size={{ xs: 12, sm: 4, md: 3 }}>
+          <SearchableField field="code" onSearch={onSearch} required label="รหัสแพทย์" placeholder="D0001" defaultValue={d.code ?? ''} />
         </Grid>
-        <Grid size={{ sm: 8, md: 10 }} sx={{ display: { xs: 'none', sm: 'block' } }} />
+        <Grid size={{ sm: 8, md: 9 }} sx={{ display: { xs: 'none', sm: 'block' } }} />
         <Grid size={{ xs: 12, sm: 4, md: 2 }}>
           <SelectField required label="คำนำหน้า" options={titles} defaultValue={d.title ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 4, md: 5 }}>
-          <TextField required label="ชื่อ (ไทย)" defaultValue={d.firstTh ?? ''} />
+          <SearchableField field="firstTh" onSearch={onSearch} required label="ชื่อ (ไทย)" defaultValue={d.firstTh ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 4, md: 5 }}>
-          <TextField required label="นามสกุล (ไทย)" defaultValue={d.lastTh ?? ''} />
+          <SearchableField field="lastTh" onSearch={onSearch} required label="นามสกุล (ไทย)" defaultValue={d.lastTh ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 4, md: 2 }}>
           <TextField label="Title (EN)" defaultValue={d.titleEn ?? ''} placeholder="Dr." />
         </Grid>
         <Grid size={{ xs: 12, sm: 4, md: 5 }}>
-          <TextField label="First name (EN)" defaultValue={d.firstEn ?? ''} />
+          <SearchableField field="firstEn" onSearch={onSearch} label="First name (EN)" defaultValue={d.firstEn ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 4, md: 5 }}>
-          <TextField label="Last name (EN)" defaultValue={d.lastEn ?? ''} />
+          <SearchableField field="lastEn" onSearch={onSearch} label="Last name (EN)" defaultValue={d.lastEn ?? ''} />
         </Grid>
         <Grid size={{ xs: 12, sm: 6, md: 4 }}>
           <TextField required label="เลขบัตรประชาชน" defaultValue={d.nationalId ?? ''} placeholder="x-xxxx-xxxxx-xx-x" slotProps={{ htmlInput: { inputMode: 'numeric', maxLength: 17 } }} />

@@ -1,16 +1,13 @@
 import { useState } from 'react';
-import { Alert, Button } from '@mui/material';
-import EditNoteIcon from '@mui/icons-material/EditNote';
-import PersonAddIcon from '@mui/icons-material/PersonAdd';
-import ManageSearchIcon from '@mui/icons-material/ManageSearch';
+import { Button } from '@mui/material';
 import SaveIcon from '@mui/icons-material/Save';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
 import UnfoldLessIcon from '@mui/icons-material/UnfoldLess';
 import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore';
 import ContentHeader from '../components/ContentHeader';
 import ZoneNav from '../components/ZoneNav';
-import Box from '../components/Box';
-import DoctorSearch from '../components/DoctorSearch';
+import SelectDoctorDialog from '../components/SelectDoctorDialog';
+import { searchDoctors } from '../mockDoctors';
 import ProfileZone from './register/ProfileZone';
 import ContactZone from './register/ContactZone';
 import EducationZone from './register/EducationZone';
@@ -38,26 +35,19 @@ export default function Register() {
     setOpen(allOpen(true));
   };
 
+  // ค้นหาจาก field ที่กด: ถ้าไม่พบก็ไม่ต้องทำอะไร / ถ้าพบให้เปิด modal ยืนยัน
+  const [results, setResults] = useState([]);
+  const search = (field, value) => {
+    const found = searchDoctors(field, value);
+    if (found.length) setResults(found);
+  };
+
   return (
     <div className="register-page">
       <ZoneNav zones={zones} onSelect={(id) => setOpen((o) => ({ ...o, [id]: true }))} />
 
       <ContentHeader title="Register" subtitle="ลงทะเบียนแพทย์" />
       <section className="content">
-        <Box icon={<ManageSearchIcon fontSize="small" />} title="ค้นหาแพทย์ที่ลงทะเบียนแล้ว" collapsible={false}>
-          <DoctorSearch onSelect={load} />
-          {doctor && (
-            <Alert
-              severity="info"
-              icon={<EditNoteIcon />}
-              sx={{ mt: 2 }}
-              action={<Button color="inherit" size="small" startIcon={<PersonAddIcon />} onClick={() => load(null)}>ลงทะเบียนใหม่</Button>}
-            >
-              กำลังแก้ไขข้อมูล <b>{doctor.code} {doctor.title}{doctor.firstTh} {doctor.lastTh}</b>
-            </Alert>
-          )}
-        </Box>
-
         <div className="collapse-all">
           <Button size="small" startIcon={<UnfoldMoreIcon />} onClick={() => setOpen(allOpen(true))}>ขยายทั้งหมด</Button>
           <Button size="small" startIcon={<UnfoldLessIcon />} onClick={() => setOpen(allOpen(false))}>ย่อทั้งหมด</Button>
@@ -69,6 +59,7 @@ export default function Register() {
               key={id}
               id={id}
               doctor={doctor}
+              {...(id === 'zone-1' && { onSearch: search, onNew: () => load(null) })}
               open={open[id]}
               onToggle={() => setOpen((o) => ({ ...o, [id]: !o[id] }))}
             />
@@ -80,6 +71,15 @@ export default function Register() {
           </div>
         </form>
       </section>
+
+      <SelectDoctorDialog
+        results={results}
+        onClose={() => setResults([])}
+        onConfirm={(d) => {
+          setResults([]);
+          load(d);
+        }}
+      />
     </div>
   );
 }
