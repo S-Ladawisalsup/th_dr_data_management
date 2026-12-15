@@ -16,12 +16,6 @@ export default function App() {
           </Routes>
         </div>
       </main>
-      <footer className="main-footer">
-        <div className="container">
-          <span className="pull-right hidden-xs"><b>Version</b> 0.1.0 (mockup)</span>
-          <strong>© 2026 โรงพยาบาลธารใจ</strong> (โรงพยาบาลสมมติ) สงวนลิขสิทธิ์
-        </div>
-      </footer>
     </div>
   );
 }

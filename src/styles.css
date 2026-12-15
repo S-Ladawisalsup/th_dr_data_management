@@ -14,13 +14,13 @@ b, strong { font-weight: 500; }
 a { color: var(--teal); text-decoration: none; }
 
 .wrapper { min-height: 100vh; display: flex; flex-direction: column; }
-.container { width: 100%; max-width: 1170px; margin: 0 auto; padding: 0 15px; }
+.container { width: 100%; padding: 0 20px; }
 
 /* ---------- Header ---------- */
 .main-header { position: sticky; top: 0; z-index: 1100; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
 .navbar {
   background: var(--teal); min-height: 50px; display: flex; align-items: stretch;
-  flex-wrap: wrap; max-width: 1170px; margin: 0 auto; padding: 0 15px;
+  flex-wrap: wrap; padding: 0 20px;
 }
 .main-header { background: var(--teal); }
 .logo {
@@ -96,9 +96,6 @@ a { color: var(--teal); text-decoration: none; }
 
 
 
-/* ---------- Footer ---------- */
-.main-footer { background: #fff; padding: 15px 0; color: #444; border-top: 1px solid #d2d6de; font-size: 13px; }
-.pull-right { float: right; }
 
 
 /* ---------- Responsive ---------- */
@@ -111,5 +108,4 @@ a { color: var(--teal); text-decoration: none; }
   .nav-menu.open { display: flex; }
   .nav-menu a { height: 42px; }
   .breadcrumb { position: static; padding-left: 0; }
-  .pull-right { float: none; display: block; }
 }
