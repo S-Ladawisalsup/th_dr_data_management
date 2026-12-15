@@ -109,3 +109,51 @@ a { color: var(--teal); text-decoration: none; }
   .nav-menu a { height: 42px; }
   .breadcrumb { position: static; padding-left: 0; }
 }
+
+/* ---------- Register form ---------- */
+.box-header { gap: 8px; }
+.box-number {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--teal); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500;
+}
+.box-icon { display: inline-flex; color: var(--teal); }
+.box-body { padding: 15px; }
+
+.section-label {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin: 24px 0 14px; padding-bottom: 6px; border-bottom: 1px dashed #d2d6de;
+  font-size: 15px; font-weight: 500; color: var(--teal-dark);
+}
+.section-label:first-child, .section-label.first { margin-top: 0; }
+.section-label-action { margin-left: auto !important; margin-right: 0 !important; }
+.section-label-action .MuiFormControlLabel-label { font-size: 13px; font-weight: 300; color: #555; }
+
+.repeat-row {
+  display: flex; align-items: flex-start; gap: 10px; padding: 12px 10px;
+  border: 1px solid #eef1f4; border-radius: 3px; background: #fafbfc; margin-bottom: 10px;
+}
+.repeat-index {
+  flex: none; width: 24px; height: 24px; margin-top: 8px; border-radius: 50%;
+  background: var(--teal-light); color: var(--teal-dark); font-size: 12px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+}
+.repeat-row .MuiInputBase-root { background: #fff; }
+
+.setting-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.setting-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 12px; border: 1px solid #eef1f4; border-radius: 3px;
+}
+.setting-label { font-weight: 400; }
+.setting-desc { font-size: 12px; color: #888; }
+
+.form-actions {
+  position: sticky; bottom: 0; z-index: 10; display: flex; justify-content: flex-end; gap: 8px;
+  padding: 12px 15px; margin: 0 -20px -15px; background: #fff; border-top: 1px solid #d2d6de;
+  box-shadow: 0 -2px 6px rgba(0,0,0,.05);
+}
+
+@media (max-width: 767px) {
+  .repeat-row { padding: 10px 6px; gap: 6px; }
+  .setting-grid { grid-template-columns: 1fr; }
+}
