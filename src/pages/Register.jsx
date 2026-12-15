@@ -24,7 +24,7 @@ const zones = [
 const allOpen = (v) => Object.fromEntries(zones.map((z) => [z.id, v]));
 
 export default function Register() {
-  // mockup: ยังไม่มีการบันทึกข้อมูลจริง / ปุ่มล้างข้อมูลใช้วิธี remount ฟอร์ม
+  // mockup: ยังไม่มีการบันทึกข้อมูลจริง / ฟอร์มเป็น uncontrolled จึงล้าง/เติมข้อมูลด้วยการ remount (เปลี่ยน key)
   const [formKey, setFormKey] = useState(0);
   const [open, setOpen] = useState(() => allOpen(true));
   const [doctor, setDoctor] = useState(null); // แพทย์ที่ถูกดึงมาแก้ไข (null = ลงทะเบียนใหม่)
@@ -33,6 +33,12 @@ export default function Register() {
     setDoctor(d);
     setFormKey((k) => k + 1);
     setOpen(allOpen(true));
+  };
+
+  // ล้างข้อมูล: กลับเป็นฟอร์มลงทะเบียนใหม่ที่ว่างเปล่า (ยกเลิกแพทย์ที่ดึงมาแก้ไขด้วย)
+  const clear = () => {
+    load(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // ค้นหาจาก field ที่กด: ถ้าไม่พบก็ไม่ต้องทำอะไร / ถ้าพบให้เปิด modal ยืนยัน
@@ -66,7 +72,7 @@ export default function Register() {
           ))}
 
           <div className="form-actions">
-            <Button variant="outlined" onClick={() => setFormKey((k) => k + 1)} startIcon={<RestartAltIcon />}>ล้างข้อมูล</Button>
+            <Button variant="outlined" onClick={clear} startIcon={<RestartAltIcon />}>ล้างข้อมูล</Button>
             <Button type="submit" variant="contained" startIcon={<SaveIcon />}>{doctor ? 'บันทึกการแก้ไข' : 'บันทึก'}</Button>
           </div>
         </form>
